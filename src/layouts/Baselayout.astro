@@ -1,18 +1,31 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
 ---
-import Baselayout from "../layouts/Baselayout.astro";
-import Hero from "../sections/Hero.astro";
-import About from "../sections/About.astro";
-import Contact from "../sections/Contact.astro";
-import Projects from "../sections/Projects.astro";
-const name = "jayson turalde";
-const position = "Software Engineer"
----
-<Baselayout>
-    <main class="max-w-6xl mx-auto my-10 px-6 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        <Hero />
-        <About />
-        <Projects />
-        <Contact />
-    </main>
-</Baselayout>
+
+<html lang="en" class="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="min-h-screen pb-24 font-sans">
+		<div id="progressBar" class="scroll-progress" aria-hidden="true"></div>
+		<Header />
+		<main>
+			<slot />
+		</main>
+		<Footer />
+		<script>
+			import "../scripts/animation.js";
+		</script>
+	</body>
+</html>
