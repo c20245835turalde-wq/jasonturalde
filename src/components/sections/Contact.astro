@@ -3,13 +3,17 @@
     <h2 class="text-xl font-black uppercase tracking-tight bg-red-600 text-white dark:bg-white dark:text-black p-2 mb-4 inline-block">
         Quick Connect
     </h2>
-    <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input type="text" placeholder="NAME" required
-            class="border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black uppercase">
-        <input type="email" placeholder="EMAIL" required
-            class="border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black uppercase">
-        <textarea rows="2" placeholder="YOUR MESSAGE..." required
-            class="md:col-span-2 border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black uppercase"></textarea>
+    <form action="/api/contact" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input type="text" name="name" placeholder="NAME" required maxlength="100"
+            class="border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black lowercase">
+        <input type="email" name="email" placeholder="EMAIL" required
+            class="border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black lowercase">
+        <textarea name="message" rows="2" placeholder="YOUR MESSAGE..." required maxlength="2000"
+             class="md:col-span-2 border-4 border-black dark:border-white p-2.5 font-bold text-xs bg-slate-50 dark:bg-slate-800 text-black dark:text-white focus:outline-none focus:bg-yellow-300 focus:text-black lowercase"></textarea>
+        <div class="absolute h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <button type="submit" class="btn-accent md:col-span-2 w-full text-xs">Send Message</button>
     </form>
 </section>

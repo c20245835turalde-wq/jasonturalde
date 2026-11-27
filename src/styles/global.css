@@ -27,3 +27,17 @@ body {
 	background-color: #020617;
 	background-image: radial-gradient(#38bdf8 2px, transparent 2px);
 }
+
+.site-content {
+	position: relative;
+	z-index: 1;
+}
+
+.honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

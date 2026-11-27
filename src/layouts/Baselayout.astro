@@ -19,18 +19,20 @@ const { title } = Astro.props;
 	</head>
 	<body class="min-h-screen pb-24 font-sans">
 		<div id="progressBar" class="scroll-progress" aria-hidden="true"></div>
-		<Header />
-		<main>
-			<slot />
-		</main>
-		<Footer />
+		<div class="site-content">
+			<Header />
+			<main>
+				<slot />
+			</main>
+			<Footer />
+		</div>
 		<script>
 			import "../scripts/animations.js";
 		</script>
 		<script>
             import { FallingLeaves } from "falling-leaves";
 
-            new FallingLeaves({ shapes: ["maple", "oak", "ginkgo", "birch", "oval"] });
+            new FallingLeaves({ shapes: ["maple", "oak", "ginkgo", "birch", "oval"], zIndex: 0 });
         </script>
 	</body>
 </html>
