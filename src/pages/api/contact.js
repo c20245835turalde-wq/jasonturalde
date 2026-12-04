@@ -5,7 +5,14 @@ import { Resend } from "resend";
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request, redirect }) => {
-    const formData = await request.formData();
+    let formData: FormData;
+
+    try {
+        formData = await request.formData();
+    } catch (error) {
+        console.error("Unable to read contact form data", error);
+        return redirect("/error", 303);
+    }
 
     if (formData.get("website")) {
         return redirect("/thanks", 303);
@@ -31,17 +38,22 @@ export const POST: APIRoute = async ({ request, redirect }) => {
         return redirect("/error", 303);
     }
 
-    const resend = new Resend(RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-        from: "Website Contact <onboarding@resend.dev>",
-        to: CONTACT_TO_EMAIL,
-        replyTo: email,
-        subject: "New website contact message",
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
-    });
+    try {
+        const resend = new Resend(RESEND_API_KEY);
+        const { error } = await resend.emails.send({
+            from: "Website Contact <onboarding@resend.dev>",
+            to: CONTACT_TO_EMAIL,
+            replyTo: email,
+            subject: "New website contact message",
+            text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        });
 
-    if (error) {
-        console.error(error);
+        if (error) {
+            console.error("Resend rejected contact message", error);
+            return redirect("/error", 303);
+        }
+    } catch (error) {
+        console.error("Unable to send contact message", error);
         return redirect("/error", 303);
     }
 

@@ -1,5 +1,14 @@
 # Astro Starter Kit: Minimal
 
+## Contact form setup
+
+The contact form sends mail through Resend and requires these server environment variables:
+
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL`
+
+Copy `.env.example` to `.env` for local development, then add valid values to both variables. Configure the same variables in the Vercel project under **Project Settings > Environment Variables**. Redeploy after changing them.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```
